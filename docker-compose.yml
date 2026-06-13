@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: stream-api-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: streamapi
+      POSTGRES_USER: streamapi
+      POSTGRES_PASSWORD: streamapi
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

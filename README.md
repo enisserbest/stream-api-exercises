@@ -4,13 +4,15 @@
 
 Java Stream API pratiği için Spring Boot tabanlı alıştırma projesi. Her egzersizde geleneksel (for-loop) çözüm referans olarak verilir; sen Stream API ile aynı sonucu üretmelisin.
 
+Verileri görüntülemek için REST API mevcut. Angular arayüzü ayrı repoda: [stream-api-frontend](https://github.com/enisserbest/stream-api-frontend).
+
 ### Teknolojiler
 
 - Java 24
 - Spring Boot 3.3.5
-- Spring Data JPA
-- H2 (in-memory veritabanı)
-- JUnit 5 + AssertJ
+- Spring Data JPA + REST API
+- PostgreSQL (geliştirme)
+- H2 (sadece testler)
 
 ### Kurulum
 
@@ -19,23 +21,52 @@ git clone https://github.com/enisserbest/stream-api-exercises.git
 cd stream-api-exercises
 ```
 
-IntelliJ IDEA'da projeyi aç; Maven bağımlılıkları otomatik indirilir.
+### Çalıştırma
 
-### Nasıl çalışır?
+**1. PostgreSQL başlat**
+
+```bash
+docker compose up -d
+```
+
+**2. Backend**
+
+IntelliJ'de `StreamApiApplication` çalıştır veya:
+
+```bash
+mvn spring-boot:run
+```
+
+API: `http://localhost:8080/api`
+
+| Endpoint | Açıklama |
+|----------|----------|
+| `GET /api/customers` | Tüm müşteriler |
+| `GET /api/products` | Tüm ürünler |
+| `GET /api/orders` | Tüm siparişler |
+
+**3. Frontend (ayrı repo)**
+
+```bash
+git clone https://github.com/enisserbest/stream-api-frontend.git
+cd stream-api-frontend
+npm install
+npm start
+```
+
+UI: `http://localhost:4200`
+
+### Stream alıştırmaları
 
 1. `src/test/java/com/example/streamapi/StreamExercisesTest.java` dosyasını aç.
 2. Her testte `// TODO: Stream API ile yaz` satırının altına çözümünü yaz.
-3. Testleri çalıştır; `assertThat` ile referans çözümle karşılaştırılır.
+3. Testleri çalıştır.
 
 ```bash
 mvn test
 ```
 
-Tek bir egzersiz için:
-
-```bash
-mvn test -Dtest=StreamExercisesTest#exercise1_booksWithPriceOver100
-```
+Testler H2 in-memory kullanır; PostgreSQL gerekmez.
 
 ### Veri modeli
 
@@ -79,13 +110,15 @@ mvn test -Dtest=StreamExercisesTest#exercise1_booksWithPriceOver100
 
 A Spring Boot practice project for learning the Java Stream API. Each exercise includes a traditional (for-loop) solution as a reference; your job is to produce the same result using the Stream API.
 
+A REST API is included for browsing the sample data. The Angular UI lives in a separate repo: [stream-api-frontend](https://github.com/enisserbest/stream-api-frontend).
+
 ### Tech Stack
 
 - Java 24
 - Spring Boot 3.3.5
-- Spring Data JPA
-- H2 (in-memory database)
-- JUnit 5 + AssertJ
+- Spring Data JPA + REST API
+- PostgreSQL (development)
+- H2 (tests only)
 
 ### Setup
 
@@ -94,23 +127,52 @@ git clone https://github.com/enisserbest/stream-api-exercises.git
 cd stream-api-exercises
 ```
 
-Open the project in IntelliJ IDEA; Maven dependencies are downloaded automatically.
+### Running
 
-### How It Works
+**1. Start PostgreSQL**
+
+```bash
+docker compose up -d
+```
+
+**2. Backend**
+
+Run `StreamApiApplication` in IntelliJ or:
+
+```bash
+mvn spring-boot:run
+```
+
+API: `http://localhost:8080/api`
+
+| Endpoint | Description |
+|----------|-------------|
+| `GET /api/customers` | All customers |
+| `GET /api/products` | All products |
+| `GET /api/orders` | All orders |
+
+**3. Frontend (separate repo)**
+
+```bash
+git clone https://github.com/enisserbest/stream-api-frontend.git
+cd stream-api-frontend
+npm install
+npm start
+```
+
+UI: `http://localhost:4200`
+
+### Stream Exercises
 
 1. Open `src/test/java/com/example/streamapi/StreamExercisesTest.java`.
 2. Under each `// TODO: Stream API ile yaz` comment, write your Stream API solution.
-3. Run the tests; results are compared against the reference solution via `assertThat`.
+3. Run the tests.
 
 ```bash
 mvn test
 ```
 
-Run a single exercise:
-
-```bash
-mvn test -Dtest=StreamExercisesTest#exercise1_booksWithPriceOver100
-```
+Tests use H2 in-memory; PostgreSQL is not required.
 
 ### Data Model
 
